@@ -11,3 +11,5 @@ Mi registro diario de aprendizaje de programación: de cero a desarrollador juni
 |-----|------|----------|
 | 01 | Variables y tipos de datos | Calculadora de propinas |
 | 02 | Condicionales | Cotizador de habitaciones |
+| 03 | Ciclos (while/for) y try/except | Cotizador v3 + reporte de ocupación |
+| 04 | Consolidación de ciclos | Tipo junior, límite de noches, ocupación corregida |
