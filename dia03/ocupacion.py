@@ -6,10 +6,11 @@
 #Porcentaje de ocupación promedio
 #El día con mayor ocupación y cuántas habitaciones tuvo
 #Cuántos días pasaron del 80% de ocupación
-total_habitaciones = 0
+total_habitaciones = []
 dia_de_mayor_ocupacion = 0
 mayor_numero_de_habitaciones =0
 dias_de_ocupacion_alta =0
+
 for dia in range(1,8):
     
     while True:
@@ -22,20 +23,20 @@ for dia in range(1,8):
         if 0 <= habitaciones_ocupadas <= 120:
             break
         print("Cantidad invalida")
-    total_habitaciones += habitaciones_ocupadas
-                
-    if habitaciones_ocupadas> mayor_numero_de_habitaciones:
-        mayor_numero_de_habitaciones = habitaciones_ocupadas
-        dia_de_mayor_ocupacion = dia
-    if (habitaciones_ocupadas/120)*100 >=80:
-        dias_de_ocupacion_alta +=1            
+    total_habitaciones.append(habitaciones_ocupadas)
+
+for dias in total_habitaciones:  
+    if (dias*80)/100>=80:
+        dias_de_ocupacion_alta = dias_de_ocupacion_alta+ 1
             
     
 
-promedio = total_habitaciones/7
+mayor_numero_de_habitaciones = max(total_habitaciones)
+dia_de_mayor_ocupacion = total_habitaciones.index(mayor_numero_de_habitaciones)+1
+promedio = sum(total_habitaciones)/7
 porcentaje_promedio = (promedio/120)*100
-print(f"El total de habitaciones es de : {total_habitaciones} habitaciones")
+print(f"El total de habitaciones es de : {sum(total_habitaciones)} habitaciones")
 print(f"El promedio es de : {promedio:.2f} habitaciones")
 print(f"El porcentaje promedio de ocupacion es de : {porcentaje_promedio:.2f}% porciento")
-print(f"El dias de mayor ocupacion es el dia {dia_de_mayor_ocupacion} con {mayor_numero_de_habitaciones} habitaciones")
+print(f"El dia de mayor ocupacion es el dia {dia_de_mayor_ocupacion} con {mayor_numero_de_habitaciones} habitaciones")
 print(f"La cantidad con una ocupacion de 80% o mas fueron {dias_de_ocupacion_alta} dias")
